@@ -81,6 +81,8 @@ https://www.anaconda.com/products/individual
 https://www.jetbrains.com/ja-jp/pycharm/download/#section=mac
 からダウンロード。M1 macOSなら.dmg(Apple Silicon)を選ぶ。
 
+最初にProjectを作成する。Python Interpreterを選ぶところで、そのままにするとAnacondaが使われないので、Previously configured interpreterからConda Environmentに移り、/Users/username/opt/anaconda3/bin/pythonを選択する。これで使えるはず。
+
 # R
 データ分析に使う。最近はPythonでだいたいやっているのであんまりRは使っていない。そもそも多少ならExcelでなんとかなるし…
 
