@@ -16,6 +16,7 @@ https://brew.sh/index_ja.html
 `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`
 
 を貼り付け
+
 インストールが終わったら、
 > ==> Next steps:
 > - Run these two commands in your terminal to add Homebrew to your PATH:
