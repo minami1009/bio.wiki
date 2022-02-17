@@ -1,12 +1,21 @@
 # 背景
-Macを新調したので、必要なバイオ関連ソフトウェア等のインストールについて覚え書きを兼ねて
+Macを新調したので、必要なバイオ関連ソフトウェア等のインストールについて覚え書きを兼ねて。
 
-# 画像解析
-imageJとFijiを入れておけばOK
+研究室に新しく入った人へのチュートリアルにもなれば…
 
-ググればダウンロードするところが見つかるはず
+# 1. ApE
+a plasmid editorの略らしい。プラスミドなどDNA塩基配列を扱うときに必須。
+https://jorgensen.biology.utah.edu/wayned/ape/
+からダウンロード
 
-# タンパク質イメージング
+# 2. 画像解析
+imageJとFijiを入れる。基本的な操作はimageJだけでも対応できるが、FijiはimageJのいろいろなプラグインがインストールされていて、時々使える。最初はimageJだけでもいいかも。
+
+imageJ：https://imagej.nih.gov/ij/download.html
+
+Fiji:https://imagej.net/software/fiji/
+
+# 3. タンパク質イメージング
 PymolとChimeraを入れる
 
 （普段はほとんどPymolだけど、最初のバイオインフォの講義でChimeraを使ったのでなんとなく両方入れている。あと、Autodock vinaとかはChimeraで動かせる。）
@@ -47,16 +56,36 @@ https://www.xquartz.org/
 
 `brew install brewsci/bio/pymol`
 
-で一発でインストールできる（本当に神…）
+で一発でインストールできる（本当に神…）。あとはしばらく待つ。
 
 ## UCSF Chimera
 
-# Pythonプログラミング関連
-## Anaconda
+# 4. Pythonプログラミング関連
+Pythonのインストールは直接行う方法と、Anacondaを介して行う方法の大きく２つがある。Anacondaは、今後使うPythonパッケージがだいたい入ったものなので、こっちから行うのがたぶん良い。
 
-## Pycharm
+ラボ内では今あんまり使っている人は少ない印象。
+
+## Anaconda
+https://www.anaconda.com/products/individual
+からダウンロード
+
+ターミナルから`conda`コマンドを使用できるように、
+
+`/opt/anaconda3/bin/conda init zsh`
+
+を貼り付ける（参考：https://www.python.jp/install/anaconda/macos/install.html#2o5aH8）
+
+## PyCharm
+開発に使うエディタ。最初に習ったときにPyCharmを使ったので今でもそのまま使っているが、最近はVScodeを使っている人が多い気がする。まだ比べていないがそのうち試したい。
+
+https://www.jetbrains.com/ja-jp/pycharm/download/#section=mac
+からダウンロード。M1 macOSなら.dmg(Apple Silicon)を選ぶ。
 
 # R
+データ分析に使う。最近はPythonでだいたいやっているのであんまりRは使っていない。そもそも多少ならExcelでなんとかなるし…
+
+Rのサイトから、日本のCRANを選んで（執筆時点ではThe Institute of Statistical Mathematics, TokyoとYamagata Universityがあって、前者を選んだ）PCにあったものをダウンロードする。
+https://cran.r-project.org/mirrors.html
 
 
 
