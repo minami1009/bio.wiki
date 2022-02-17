@@ -6,7 +6,7 @@ imageJとFijiを入れておけばOK
 
 # タンパク質イメージング
 ## Pymol
-@Ag_smith先生の解説を参考に
+@Ag_smith先生の解説の通り
 https://yoshitakamo.github.io/pymol-book/append01/installation.html
 
 ### Homebrew
@@ -29,11 +29,18 @@ https://brew.sh/index_ja.html
 
 `export PATH="/usr/local/bin:$PATH"`
 
-を追記
+を追記しておくと良いらしい
 
 ### Xquartz
 https://www.xquartz.org/
 よりダウンロードする
+
+### Pymol
+以上の準備が終わったら、ターミナルで
+
+`brew install brewsci/bio/pymol`
+
+で一発でインストールできる（本当に神…）
 
 ## UCSF Chimera
 
