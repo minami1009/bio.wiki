@@ -7,6 +7,11 @@ imageJとFijiを入れておけばOK
 ググればダウンロードするところが見つかるはず
 
 # タンパク質イメージング
+PymolとChimeraを入れる
+
+（普段はほとんどPymolだけど、最初のバイオインフォの講義でChimeraを使ったのでなんとなく両方入れている。あと、Autodock vinaとかはChimeraで動かせる。）
+
+
 ## Pymol
 @Ag_smith先生の解説の通り
 https://yoshitakamo.github.io/pymol-book/append01/installation.html
