@@ -75,12 +75,6 @@ Pythonのインストールは直接行う方法と、Anacondaを介して行う
 https://www.anaconda.com/products/individual
 からダウンロード
 
-ターミナルから`conda`コマンドを使用できるように、
-
-`/opt/anaconda3/bin/conda init zsh`
-
-を貼り付ける（参考：https://www.python.jp/install/anaconda/macos/install.html#2o5aH8）
-
 ## PyCharm
 開発に使うエディタ。最初に習ったときにPyCharmを使ったので今でもそのまま使っているが、最近はVScodeを使っている人が多い気がする。まだ比べていないがそのうち試したい。
 
