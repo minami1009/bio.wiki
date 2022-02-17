@@ -58,6 +58,12 @@ https://www.xquartz.org/
 
 で一発でインストールできる（本当に神…）。あとはしばらく待つ。
 
+終わったら、command+Qでターミナルを閉じ、再度ターミナルから `pymol` と入れて起動できることを確認。以降起動しやすいように、Automatorを使って一発で起動できるようにしておくと良い。
+
+参考：https://qiita.com/Ag_smith/items/58e917710c4eddab46ee#macos%E3%81%AEautomator%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%E3%83%80%E3%83%96%E3%83%AB%E3%82%AF%E3%83%AA%E3%83%83%E3%82%AF%E3%81%A7%E7%AB%8B%E3%81%A1%E4%B8%8A%E3%81%8C%E3%82%8B%E3%83%9C%E3%82%BF%E3%83%B3%E3%82%92%E4%BD%9C%E3%82%8Boptional
+
+※M1 macになってhomebrewのPATHが変わっているので注意。記事では`/usr/local/bin/pymol`となっているが、これでは起動しない。`/opt/homebrew/bin/pymol`とすれば良い。
+
 ## UCSF Chimera
 
 # 4. Pythonプログラミング関連
