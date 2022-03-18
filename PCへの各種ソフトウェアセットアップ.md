@@ -83,7 +83,7 @@ https://www.jetbrains.com/ja-jp/pycharm/download/#section=mac
 
 最初にProjectを作成する。Python Interpreterを選ぶところで、そのままにするとAnacondaが使われないので、Previously configured interpreterからConda Environmentに移り、/Users/username/opt/anaconda3/bin/pythonを選択する。これで使えるはず。
 
-# R
+# 5. R
 データ分析に使う。最近はPythonでだいたいやっているのであんまりRは使っていない。そもそも多少ならExcelでなんとかなるし…
 
 Rのサイトから、日本のCRANを選んで（執筆時点ではThe Institute of Statistical Mathematics, TokyoとYamagata Universityがあって、前者を選んだ）PCにあったものをダウンロードする。
