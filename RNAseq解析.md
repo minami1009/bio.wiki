@@ -39,7 +39,7 @@ conda install -c bioconda samtools
 ### samtoolsのインストール時の問題
 ```samtools```  
 とすると、以下のエラーが出た。  
-```samtools: error while loading shared libraries: libcrypto.so.1.0.0: cannot open shared object file: No such file or directory```
+```samtools: error while loading shared libraries: libcrypto.so.1.0.0: cannot open shared object file: No such file or directory```  
 [こちらの記事](https://qiita.com/kohei-108/items/9129ad953b0906e115a6)を参考に、シンボリックリンクを作成した。  
 ```
 ~/seq$ cd /home/member/anaconda3/bin/../lib
@@ -52,9 +52,38 @@ conda install -c bioconda samtools
 for file in ${FILES[@]};do
 > hisat2 -p 16 -t -x grcm38/genome -1 ${file}_trim_pair_1.fastq.gz -2 ${file}_trim_pair_2.fastq.gz -S ${file}.sam
 > done
+```  
+マッピング結果の確認  
+22381736 reads; of these:
+  22381736 (100.00%) were paired; of these:
+    1221246 (5.46%) aligned concordantly 0 times
+    17904164 (79.99%) aligned concordantly exactly 1 time
+    3256326 (14.55%) aligned concordantly >1 times
+    ----
+    1221246 pairs aligned concordantly 0 times; of these:
+      135217 (11.07%) aligned discordantly 1 time
+    ----
+    1086029 pairs aligned 0 times concordantly or discordantly; of these:
+      2172058 mates make up the pairs; of these:
+        1254782 (57.77%) aligned 0 times
+        740338 (34.08%) aligned exactly 1 time
+        176938 (8.15%) aligned >1 times
+97.20% overall alignment rate  
+
+となった。90％超えていれば問題なさそう？  
+
+## samtoolsを用いてsamファイルをソート済bamファイルに変換
+```
+for file in ${FILES[@]};do 
+samtools sort -@ 16 -O bam -o ${file}_sort.bam ${file}.sam; 
+done
 ```
 
-
+## ソート済bamファイルのindexを作成
+indexが必要になるツールもあるらしい（まだやってない）  
+```
+for file in ${FILES[@]};do samtools index ${file}_sort.bam; done
+```
 
 
 
