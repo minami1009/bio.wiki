@@ -53,7 +53,8 @@ for file in ${FILES[@]};do
 > hisat2 -p 16 -t -x grcm38/genome -1 ${file}_trim_pair_1.fastq.gz -2 ${file}_trim_pair_2.fastq.gz -S ${file}.sam
 > done
 ```  
-マッピング結果の確認  
+マッピング結果の確認（一例）  
+```
 22381736 reads; of these:
   22381736 (100.00%) were paired; of these:
     1221246 (5.46%) aligned concordantly 0 times
@@ -69,6 +70,7 @@ for file in ${FILES[@]};do
         740338 (34.08%) aligned exactly 1 time
         176938 (8.15%) aligned >1 times
 97.20% overall alignment rate  
+```
 
 となった。90％超えていれば問題なさそう？  
 
@@ -84,6 +86,7 @@ indexが必要になるツールもあるらしい（まだやってない）
 ```
 for file in ${FILES[@]};do samtools index ${file}_sort.bam; done
 ```
+
 
 
 
