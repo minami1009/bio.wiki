@@ -95,6 +95,46 @@ for file in ${FILES[@]};do
 stringtie ${file}_sort.bam -e -B -G gencode.vM28.annotation.gtf -o ballgown/${file}/${file}.gtf
 done
 ```
+# ballgownを用いた発現変動遺伝子の抽出
 
+ここからはRを用いる
+```
+#biocmanagerからballgownパッケージをインストール
+install.packages("BiocManager")
+BiocManager::install("ballgown")
 
+#途中でUpdate all/some/none?と聞かれたら、「a」を入力してenter
+
+install.packages('metaMA')
+library(metaMA)
+
+install.packages('tidyr')
+library(tidyr)
+
+install.packages('dplyr')
+library(dplyr)
+
+library(ballgown)
+
+#ballgownへのデータの読み込み
+#公的データベースからダウンロードしたデータの場合基本的に頭文字3文字が同じだが、委託解析したデータでは違う場合がある
+#そのときはballgownフォルダ内の名前に頭文字3文字を適当につければ良い
+#samplePatternにはその文字を指定する
+
+b <- ballgown(dataDir = 'ballgown', samplePattern = 'SRR')
+
+#id,groupは適当なものを指定
+pData(b) <- data.frame(id =  c('ctrl_1', 'ctrl_2', 'ctrl_3', 'mut_1', 'mut_2', 'mut_3'),
+                       group = c('ctrl', 'ctrl', 'ctrl', 'mut', 'mut', 'mut'))
+
+```  
+転写産物の発現量FPKMを取得したい場合は`texpr`関数を、遺伝子ごとの発現量を取得する場合は`gexpr`関数を利用する。
+発現量の分散がある程度大きい遺伝子を抽出する。
+  
+```
+b_highexp <- subset(b, 'rowVars(texpr(b)) > 1', genomesubset = TRUE)
+tx_highexp <- texpr(b_highexp)
+```
+ここから`stattest`関数を用いると、発現変動遺伝子を抽出できる。  
+今回はn=1で行ったため、stattestではなく、`tx_highexp`をcsvで出力し、pythonで処理することで変動遺伝子候補を抽出した。
 
