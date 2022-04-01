@@ -87,6 +87,14 @@ indexが必要になるツールもあるらしい（まだやってない）
 for file in ${FILES[@]};do samtools index ${file}_sort.bam; done
 ```
 
+# stringtieを用いた発現量の推定
+
+あとでballgownを用いて解析するので、ballgown用のオプションを指定しておく
+```
+for file in ${FILES[@]};do 
+stringtie ${file}_sort.bam -e -B -G gencode.vM28.annotation.gtf -o ballgown/${file}/${file}.gtf
+done
+```
 
 
 
