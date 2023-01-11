@@ -1,9 +1,8 @@
-# contents
+# Contents
 [PCへの各種ソフトウェアセットアップ](https://github.com/minami1009/bio/wiki/PC%E3%81%B8%E3%81%AE%E5%90%84%E7%A8%AE%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97)
 * Macを購入した際にいろいろ入れたので備忘録的に
 
 [RNAseq解析](https://github.com/minami1009/bio/wiki/RNAseq%E8%A7%A3%E6%9E%90)
-* linuxマシン上で解析した
 * 今はWebツールが充実しているらしい、そっちの方が簡単そう？
 
 [OpenMMを用いた分子動力学計算](https://github.com/minami1009/bio/wiki/OpenMM%E3%82%92%E7%94%A8%E3%81%84%E3%81%9F%E5%88%86%E5%AD%90%E5%8B%95%E5%8A%9B%E5%AD%A6%E8%A8%88%E7%AE%97)
