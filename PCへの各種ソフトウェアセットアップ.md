@@ -14,7 +14,7 @@ imageJ：https://imagej.nih.gov/ij/download.html
 
 Fiji:https://imagej.net/software/fiji/
 
-# 3. タンパク質イメージング
+# 3. タンパク質構造ビューワ
 PymolとChimeraを入れる
 
 （普段はほとんどPymolだけど、最初のバイオインフォの講義でChimeraを使ったのでなんとなく両方入れている。あと、Autodock vinaとかはChimeraで動かせる。）
