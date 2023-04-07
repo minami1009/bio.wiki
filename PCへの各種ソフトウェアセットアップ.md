@@ -91,3 +91,20 @@ https://cran.r-project.org/mirrors.html
 
 
 # Linuxマシンのセットアップ
+## 使用環境
+* GALLERIA XA7R-R47T
+* CPU: Ryzen 7 7700
+* GPU: GeForce RTX 4070Ti 12GB
+* メモリ: 16GB+64GB(増設)
+* SSD: 4TB(付替え)
+* HDD: 8TB(購入時カスタマイズ)
+
+## Ubuntuインストールとセットアップ手順
+1. UbuntuライブUSBの作成（[参考](https://qiita.com/seigot/items/faea0998e17c40b3a63e)）
+2. USBを差し込み、Ubuntuのセットアップ
+3. 再起動すると、Ubuntuが立ち上がらなかった。スタート時（GALLERIAロゴが表示されている間）にSHIFTキーを押し、Ubuntuをリカバリーモードで起動。
+4. 原因はNvidia Driverが正しくインストールされていない（[参考](https://qiita.com/yo4hi6o/items/dd681b41b10446a87b17#%E8%90%BD%E3%81%A8%E3%81%97%E7%A9%B42nvidiadriver%E5%B0%8E%E5%85%A5%E5%BE%8Cubuntu%E7%AB%8B%E4%B8%8A%E3%81%8C%E3%82%89%E3%81%AA%E3%81%84%E5%95%8F%E9%A1%8C)と判断し、インストールし、再起動した。
+5. すると有線LANが認識されず、ドライバなどを入れようにもオフラインでは何もできない。どうしようもないので、もう一度ライブUSBからUbuntuを再インストールした。
+6. 原因はNICが認識されていない（[参考](https://qiita.com/yo4hi6o/items/dd681b41b10446a87b17#2%E6%9C%89%E7%B7%9Alan%E3%81%AB%E3%82%88%E3%82%8B%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%8E%A5%E7%B6%9A%E3%81%8C%E5%87%BA%E6%9D%A5%E3%81%AA%E3%81%84%E5%95%8F%E9%A1%8C%E3%81%AE%E8%A7%A3%E6%B1%BA%E6%96%B9%E6%B3%95)ようだった。リカバリーモードで起動したところまでは認識しているので、Nvidia Driverのインストール前に先に有線LANのドライバを入れておく必要があるらしい。
+7. r8111/8468/8411はクセのあるEthernetアダプタらしいので、[これ](https://tarufu.info/r8168-ubuntu/)の手順通りにr8168ドライバをインストール。
+8. 改めて4を行い、再起動した。これで有線LANも認識された。
