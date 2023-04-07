@@ -1,6 +1,7 @@
 # Contents
 [PCへの各種ソフトウェアセットアップ](https://github.com/minami1009/bio/wiki/PC%E3%81%B8%E3%81%AE%E5%90%84%E7%A8%AE%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97)
 * Macを購入した際にいろいろ入れたので備忘録的に
+* Linuxマシンを導入した版も
 
 [RNAseq解析](https://github.com/minami1009/bio/wiki/RNAseq%E8%A7%A3%E6%9E%90)
 * 今はWebツールが充実しているらしい、そっちの方が簡単そう？
