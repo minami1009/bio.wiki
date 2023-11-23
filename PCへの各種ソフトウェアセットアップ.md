@@ -110,19 +110,32 @@ https://cran.r-project.org/mirrors.html
 8. 改めて4を行い、再起動した。これで有線LANも認識された。
 
 nvidia driver関係のアップデート中に依存関係のエラーが出る
-$sudo aptitude safe-upgrade
+
+`$sudo aptitude safe-upgrade`
+
 エラーが発生したら、個別に
-$sudo apt remove nvidia-dkms-xxx
+
+`$sudo apt remove nvidia-dkms-xxx`
+
 とかやって、その後に
-$sudo apt autoremove
-$sudo apt autoclean
+
+`$sudo apt autoremove`
+
+`$sudo apt autoclean`
+
 とかで解消させる
 
+
 アップデートの時は、いったん消す？
-$sudo apt-get --purge remove nvidia-*
-$sudo apt-get --purge remove cuda-*
+
+`$sudo apt-get --purge remove nvidia-*`
+
+`$sudo apt-get --purge remove cuda-*`
 
 推奨のドライバを検索
-$ubuntu-drivers devices
-$sudo apt install -y nvidia-driver-xxx
-$sudo reboot
+
+`$ubuntu-drivers devices`
+
+`$sudo apt install -y nvidia-driver-xxx`
+
+`$sudo reboot`
