@@ -108,3 +108,21 @@ https://cran.r-project.org/mirrors.html
 6. 原因はNICが認識されていない（[参考](https://qiita.com/yo4hi6o/items/dd681b41b10446a87b17#2%E6%9C%89%E7%B7%9Alan%E3%81%AB%E3%82%88%E3%82%8B%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%8E%A5%E7%B6%9A%E3%81%8C%E5%87%BA%E6%9D%A5%E3%81%AA%E3%81%84%E5%95%8F%E9%A1%8C%E3%81%AE%E8%A7%A3%E6%B1%BA%E6%96%B9%E6%B3%95)ようだった。リカバリーモードで起動したところまでは認識しているので、Nvidia Driverのインストール前に先に有線LANのドライバを入れておく必要があるらしい。
 7. r8111/8468/8411はクセのあるEthernetアダプタらしいので、[これ](https://tarufu.info/r8168-ubuntu/)の手順通りにr8168ドライバをインストール。
 8. 改めて4を行い、再起動した。これで有線LANも認識された。
+
+nvidia driver関係のアップデート中に依存関係のエラーが出る
+$sudo aptitude safe-upgrade
+エラーが発生したら、個別に
+$sudo apt remove nvidia-dkms-xxx
+とかやって、その後に
+$sudo apt autoremove
+$sudo apt autoclean
+とかで解消させる
+
+アップデートの時は、いったん消す？
+$sudo apt-get --purge remove nvidia-*
+$sudo apt-get --purge remove cuda-*
+
+推奨のドライバを検索
+$ubuntu-drivers devices
+$sudo apt install -y nvidia-driver-xxx
+$sudo reboot
