@@ -6,6 +6,9 @@
 [RNAseq解析](https://github.com/minami1009/bio/wiki/RNAseq%E8%A7%A3%E6%9E%90)
 * 今はWebツールが充実しているらしい、そっちの方が簡単そう？
 
+[GROMACSを用いたMD計算の流れ](https://github.com/minami1009/bio/wiki/GROMACS%E3%82%92%E7%94%A8%E3%81%84%E3%81%9FMD%E8%A8%88%E7%AE%97%E3%81%AE%E6%B5%81%E3%82%8C)
+* 本格的なMD計算の実行
+
 [OpenMMを用いた分子動力学計算](https://github.com/minami1009/bio/wiki/OpenMM%E3%82%92%E7%94%A8%E3%81%84%E3%81%9F%E5%88%86%E5%AD%90%E5%8B%95%E5%8A%9B%E5%AD%A6%E8%A8%88%E7%AE%97)
 * 簡易的なMD計算の実行
 
