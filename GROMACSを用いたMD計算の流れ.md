@@ -251,6 +251,9 @@ echo -e "1\n0" | $gmx trjconv -s rec01_0.tpr -f rec01_0_nojump.xtc -o rec01_0_no
 * 分子を中心へ移動
 * 見やすい trajectory にする
 
+### PyMOLで見るとき
+`remove solvent or inorganic`
+
 
 ---
 
