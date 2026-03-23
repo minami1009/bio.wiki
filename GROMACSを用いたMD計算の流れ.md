@@ -280,6 +280,8 @@ echo -e "1\n0" | $gmx trjconv -s rec01_0.tpr -f rec01_0_nojump.xtc -o rec01_0_no
 
 ### 実行
 * 3回実行しているとする
+* mmpbsa.in（実行用の設定ファイル）は適切に書き換える
+* index.ndxは`gmx make_ndx`でつくっておき、そこで指定された番号をreceptor/ligandの順に `-cg` で指定する（例 `-cg 1 12`）
 
 ```
 files=("[ここにファイル名を入力]")
@@ -296,7 +298,7 @@ for fname in "${files[@]}"; do
       -cs "${workdir}.tpr" \
       -ci index.ndx \
       -i ../mmpbsa.in \
-      -cg 1 12 \
+      -cg x y \
       -cp topol.top
 
     echo "[DONE] ${workdir}."
