@@ -254,7 +254,6 @@ echo -e "1\n0" | $gmx trjconv -s rec01_0.tpr -f rec01_0_nojump.xtc -o rec01_0_no
 ### PyMOLで見るとき
 `remove solvent or inorganic`
 
-
 ---
 
 # 本番実行
@@ -264,3 +263,42 @@ echo -e "1\n0" | $gmx trjconv -s rec01_0.tpr -f rec01_0_nojump.xtc -o rec01_0_no
 ### ラボ内での注意
 * 一度自分のPCにテンプレートスクリプトをダウンロードし、名前を変えてLinuxにコピーし戻す
 * 力場選択、イオン上書き対象など、適宜テスト実行の環境に沿って変更する
+
+# gmx_MMPBSAを用いたMM/PBSA解析
+[こちらのサイト](https://zenn.dev/labcode/articles/d3d109d8a7cd0e)を参照
+### MM/PBSA (Molecular Mechanics - Poisson-Boltzmann Surface Area) とは
+* 分子の結合自由エネルギーを計算する方法
+* 溶媒モデルとしてPBモデルを使用
+* 同様の計算を行うMM/GBSAに比べて正確な反面、計算が重く時間がかかる
+
+## 計算実行
+### conda環境に入る
+* 環境構築は上記リンク先の方法で導入済み
+`conda activate gmxMMPBSA`
+
+### 実行
+* 3回実行しているとする
+
+```
+files=("[ここにファイル名を入力]")
+
+for fname in "${files[@]}"; do
+  for i in 1 2 3; do
+    workdir="${fname}_${i}"
+
+    cd "$workdir" || exit 1
+
+    mpirun -np 8 gmx_MMPBSA \
+      -O \
+      -ct "${workdir}_noPBC.xtc" \
+      -cs "${workdir}.tpr" \
+      -ci index.ndx \
+      -i ../mmpbsa.in \
+      -cg 1 12 \
+      -cp topol.top
+
+    echo "[DONE] ${workdir}."
+    cd ..
+  done
+done
+```
