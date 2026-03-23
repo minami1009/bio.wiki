@@ -264,6 +264,8 @@ echo -e "1\n0" | $gmx trjconv -s rec01_0.tpr -f rec01_0_nojump.xtc -o rec01_0_no
 * 一度自分のPCにテンプレートスクリプトをダウンロードし、名前を変えてLinuxにコピーし戻す
 * 力場選択、イオン上書き対象など、適宜テスト実行の環境に沿って変更する
 
+---
+
 # gmx_MMPBSAを用いたMM/PBSA解析
 [こちらのサイト](https://zenn.dev/labcode/articles/d3d109d8a7cd0e)を参照
 ### MM/PBSA (Molecular Mechanics - Poisson-Boltzmann Surface Area) とは
